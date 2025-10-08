@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge Detection Web Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔍 Real-Time Edge Detection Viewer</h1>
+            <p>Displaying processed frames from Android OpenCV processing</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="viewer-section">
+                <div class="frame-display">
+                    <canvas id="frame-canvas" width="640" height="480"></canvas>
+                    <div class="frame-overlay">
+                        <span class="status-indicator" id="status-indicator">●</span>
+                        <span id="connection-status">Disconnected</span>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="load-sample-btn" class="btn btn-primary">Load Sample Frame</button>
+                    <button id="toggle-mode-btn" class="btn btn-secondary">Toggle Mode</button>
+                    <button id="start-simulation-btn" class="btn btn-success">Start Simulation</button>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Frame Statistics</h3>
+                        <div class="stat-item">
+                            <label>FPS:</label>
+                            <span id="fps-value">0.0</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Resolution:</label>
+                            <span id="resolution-value">640x480</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Processing Time:</label>
+                            <span id="processing-time">0ms</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Frame Count:</label>
+                            <span id="frame-count">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Processing Mode</h3>
+                        <div class="stat-item">
+                            <label>Current Mode:</label>
+                            <span id="current-mode">Edge Detection</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Last Update:</label>
+                            <span id="last-update">Never</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Data Size:</label>
+                            <span id="data-size">0 KB</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>System Info</h3>
+                        <div class="stat-item">
+                            <label>WebSocket:</label>
+                            <span id="websocket-status">Not Connected</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Browser:</label>
+                            <span id="browser-info">Unknown</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Canvas Support:</label>
+                            <span id="canvas-support">Checking...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>Built with TypeScript • Android OpenCV • OpenGL ES</p>
+            <p>Real-time edge detection processing demonstration</p>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
