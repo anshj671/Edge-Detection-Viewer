@@ -1,6 +1,6 @@
 # Real-Time Edge Detection Viewer
 
-A minimal Android app that captures camera frames, processes them using OpenCV in C++ (via JNI), and displays the processed output using OpenGL ES, with a TypeScript web viewer for demonstration.
+Android + Native C++ (OpenCV) + OpenGL ES pipeline with a TypeScript web viewer. The Android app captures camera frames, processes them in C++ via JNI, and renders the result with OpenGL. The web viewer simulates/visualizes processed frames and shows stats.
 
 ## 🏗️ Architecture
 
@@ -26,19 +26,19 @@ flam/
 - **JNI** (Java ↔ C++ communication)
 - **TypeScript** (Web viewer)
 
-## 🚀 Features
+## 🚀 Features (Android + Web)
 
 ### Android App
-- 📸 Camera feed integration using TextureView
-- 🔁 Real-time frame processing via OpenCV (C++)
-- 🎨 OpenGL ES rendering for processed frames
-- ⚡ Real-time performance (10-15 FPS minimum)
+- 📸 CameraX preview with runtime camera permission flow
+- 🔁 Real-time edge detection in C++ using OpenCV via JNI
+- 🎨 OpenGL ES renderer for processed frames
+- 📊 FPS counter and processing toggle (Raw vs Processed)
 
 ### Web Viewer
-- 🌐 TypeScript-based web page
-- 📊 Frame statistics display
-- 🖼️ Processed frame visualization
-- 🔄 Real-time updates
+- 🌐 TypeScript-based single page app
+- 🖼️ Canvas preview (raw/processed simulation)
+- 📊 Stats panel: FPS, resolution, processing time, frame count
+- 🔄 Simulation mode and sample frame loader
 
 ## 📦 Setup Instructions
 
@@ -48,52 +48,50 @@ flam/
 - Node.js and TypeScript compiler
 
 ### Android Setup
-1. Clone the repository
-2. Open in Android Studio
-3. Configure NDK path in local.properties
-4. Add OpenCV Android SDK dependency
-5. Build and run on Android device
+1. Clone the repository and open `flam/` in Android Studio.
+2. Install SDK, NDK, and CMake via SDK Manager.
+3. Create `local.properties` at repo root:
+   ```
+   sdk.dir=/Users/<you>/Library/Android/sdk
+   ndk.dir=/Users/<you>/Library/Android/sdk/ndk/<version>
+   ```
+4. Download OpenCV for Android and place native libs under:
+   `app/src/main/jniLibs/opencv/`
+5. Build: `./gradlew assembleDebug` and run on device.
 
 ### Web Setup
-1. Navigate to `web/` directory
-2. Run `npm install`
-3. Run `npm run build`
-4. Open `dist/index.html` in browser
+1. `cd web && npm install`
+2. Dev server: `npm run dev` then open `http://localhost:8080`
+3. Or production build: `npm run build` and open `dist/index.html`
 
-## 🧠 Technical Details
+## 🧠 Architecture at a Glance
 
 ### Frame Processing Flow
-1. Camera captures frame → Java layer
-2. Frame sent to C++ via JNI
-3. OpenCV applies Canny edge detection
-4. Processed frame returned to Java
-5. OpenGL renders processed frame
-6. Optional: Frame sent to web viewer
+1. CameraX provides frames to Java/Kotlin.
+2. Frames cross JNI boundary into C++.
+3. OpenCV performs edge detection (e.g., Canny).
+4. Processed buffer returns to Java.
+5. OpenGL ES renderer draws the frame to screen.
+6. Web app can simulate or display frames and stats.
 
 ### JNI Communication
-- Native methods for frame processing
-- Efficient memory management
-- Real-time data transfer
+- Thin native bridge for frame processing
+- Pinned/managed buffers for minimal copies
+- Real-time friendly execution
 
 ## 📷 Screenshots
 
-*Screenshots will be added after implementation*
+Below images are included under `docs/screenshots/`.
 
-## 🏆 Evaluation Criteria Coverage
+![Edge Mode](docs/screenshots/01_edge_mode.png)
+![Raw Mode](docs/screenshots/02_raw_mode.png)
+![Simulation Running](docs/screenshots/03_simulation_running.png)
 
-- ✅ Native-C++ integration (JNI) - 25%
-- ✅ OpenCV usage (correct & efficient) - 20%
-- ✅ OpenGL rendering - 20%
-- ✅ TypeScript web viewer - 20%
-- ✅ Project structure, documentation, and commit history - 15%
+## 📤 Assignment Submission Checklist
 
-## 📝 Development Log
+- Features implemented (Android + Web)
+- Screenshots/GIFs in README (`docs/screenshots/...`)
+- Setup instructions (SDK/NDK, OpenCV, npm)
+- Architecture overview (JNI, frame flow, web)
+- Valid, incremental commit history (no single "final commit")
 
-- Initial project structure setup
-- Camera integration implementation
-- JNI bridge creation
-- OpenCV processing implementation
-- OpenGL renderer development
-- TypeScript web viewer creation
-- Integration and testing
-- Documentation completion
